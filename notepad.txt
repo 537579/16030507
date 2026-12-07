@@ -1,47 +1,39 @@
-The bug is in the block layer's iteration helpers, not just in sd.c. blk_next_copy_bio() and blk_copy_bio_count() can't get past the request's own bio into the copy context list. Any driver that uses them gets a wrong answer, so the fix belongs in blk-copy.c.
-blk-copy.c.iter.patch: the helper now continues into ctx->bios after the request's own bio.
-This relies on blkdev_copy_chunk() submitting all source bios before all destination bios. The list therefore always ends with a destination bio, and a source bio with no successor can only be the detached head bio.
-It needs no header change.
-sd.c.safe.v2.patch: the same validation and command building as my first sd.c patch, but it uses only the fixed helpers. It no longer touches ctx->bios directly, so it doesn't depend on the context struct being visible. It replaces sd.c.safe.patch once the blk-copy.c patch is in.
-Queue limit: where max_copy_dst_segments is set, it should be 1. This is not in a patch because I don't have that file. Your destination-crossing failures show the limit is currently above 1, so please send me that file and I'll write it.
-Both patches dry-run clean on your uploaded files. I haven't compiled them. The gc.c patch stays as it is, with MULTISEG at 0 until the trace checks below pass.
-2. Verifying multi-source commands from the trace
-What the trace shows: only the 16-byte CDB, not the parameter list payload, so you can't read the descriptors themselves. Instead you check four values in the CDB against dmesg.
-c0 | 00 00 00 00 00 14 62 4b | 00 00 cf | 00 | 00 10 | 00
-op | bytes 1-8: dst LBA     | 9-11: total blocks | | 13-14: param length |
-Descriptor count. Divide the parameter length (bytes 13–14) by 16. It must equal SRC_SEGS in dmesg.
-Total blocks. Bytes 9–11 must equal BLKS in dmesg.
-Destination LBA. Bytes 1–8 equal FIRST_DST_PBA plus a fixed partition offset.
-For sda11 the offset is 0xE4FA8. I checked it on four commands.
-For sdg the offset is 0.
-Pairing. Match each attempt to its command by timestamp. The ATTEMPT line is about 2 ms before the trace dispatch, so pair them by the destination LBA, not the time alone.
-Healthy single-source example, sda11, 1385.45 s:
-dmesg: FIRST_DST_PBA=0x611b9 BLKS=234 SRC_SEGS=1.
-Trace: ... 14 61 61 | 00 00 ea | 00 | 00 10.
-Destination LBA is 0x611b9 + 0xE4FA8 = 0x146161, which matches.
-Blocks are 0xea = 234, which matches.
-Parameter length is 0x10 = 16 bytes = 1 descriptor, which matches SRC_SEGS=1.
-Broken multi-source example, sda11, 1508.33 s:
-dmesg: FIRST_SRC_PBA=0x5e800 FIRST_DST_PBA=0x612a3 BLKS=416 SRC_SEGS=2.
-Trace: c0 00 00 00 00 00 14 62 4b 00 00 cf 00 00 10 00.
-The destination LBA 0x14624b matches (0x612a3 + 0xE4FA8).
-The block count is 0xcf = 207, not 416.
-The parameter length is 0x10, so 1 descriptor, not 2.
-So only the first source run was copied, and 209 blocks were not.
-Two more from the same trace:
-1631.21 s: BLKS=314, SRC_SEGS=3. The trace has 111 blocks and 1 descriptor.
-1999.85 s: BLKS=427, SRC_SEGS=12. The trace has 27 blocks and 1 descriptor.
-What a fixed run should show. For the 1508.33 s example, after the patches:
-field
-now
-after fix
-blocks (bytes 9–11)
-00 00 cf (207)
-00 01 a0 (416)
-param length (bytes 13–14)
-00 10 (16)
-00 20 (32)
-The 12-source case should show blocks 00 01 ab and a parameter length of 0xc0 (192).
-First source LBA, for reference. The first descriptor's source LBA would be FIRST_SRC_PBA + 0xE4FA8. For 1508.33 s that is 0x5e800 + 0xE4FA8 = 0x1437a8. The trace can't confirm it, because the descriptor payload isn't traced. If you want to check descriptor contents, a debug print of the buffer in sd.c would show them.
-On sdg the multi-segment attempts in your dmesg are a different failure. All five have SRC_SEGS=1 DST_SEGS=2, and none appears in the trace. They are rejected before dispatch, which is the safe outcome. For comparison, a healthy sdg command at 480.23 s has FIRST_DST_PBA=0x10c04 and BLKS=34. The trace shows 01 0c 04, 00 00 22 (34 blocks) and 00 10.
-The pass rule for any run: for every command, block count equals BLKS and parameter length equals 16 times SRC_SEGS. Any mismatch means a short copy, and the integrity check should then also fail.
+### New Submitted patch ###
+
+S.No	Patch Module	F2FS Module	Company	Patch Title Under Review	Version	State	Date	Submitter	Patch Link	Impact on Performance	Type of Patch	Patch Description
+1	F2FS-Core	Metadata Cache / Data I/O / GC	Kernel	f2fs: cache: fix to submit cached DATA bio when waiting writeback of meta cache	V1*	New	01-12-2026	Chao Yu	Patch 3/6	Yes	Fix	Fixes a potential deadlock during GC and metadata-cache writeback by ensuring cached DATA BIOs are submitted when waiting for metadata-cache writeback.
+2	F2FS-Core	Memory Management / Page Cache	Kernel	f2fs: let memory-failure remove poisoned page-cache folios	V1	New	01-12-2026	Kurt Lin	Patch Link	No	Fix	Implements error_remove_folio support to allow the memory-failure subsystem to remove poisoned dirty page-cache folios instead of failing with -EBUSY.
+3	F2FS-Core	Quota Management	Kernel	f2fs: fix dirty quota page accounting during quota transitions	V1	New	02-12-2026	Amirhossein Akhlaghpour	Patch Link	No	Fix	Fixes incorrect dirty quota page accounting during quota-state transitions, preventing negative counters and potential kernel BUG during filesystem unmount.
+4	F2FS-Core	Filesystem Feature / Sysfs	Google	f2fs: expose subpage_block feature via sysfs	V1	Accepted	02-12-2026	Daeho Jeong	Patch Link	No	New Feature	Exposes the subpage_block capability through sysfs, allowing userspace utilities to determine whether the kernel supports filesystem blocks smaller than PAGE_SIZE.
+5	F2FS-Core	Superblock / Filesystem Validation	Kernel	f2fs: reject a user area smaller than one segment	V1	New	03-12-2026	Kyuwon Cho	Patch Link	No	Fix	Validates the minimum user-area size to prevent a zero segment count and subsequent divide-by-zero exception in the debugfs status interface.
+6	F2FS-Core	Sysfs / Casefold	Kernel	f2fs: sysfs: use IS_ENABLED(CONFIG_UNICODE) for linear_lookup	V1	New	04-12-2026	Pengpeng Hou	Patch Link	No	Fix	Replaces CONFIG_UNICODE preprocessor checks with IS_ENABLED(CONFIG_UNICODE) to correctly support Unicode configurations when built as a module.
+7	F2FS-Core	Documentation	Kernel	f2fs: doc: fix broken Flash Card Survey link	V1	New	05-12-2026	Hojeong Park	Patch Link	No	Documentation Fix	Fixes the broken Flash Card Survey URL in the F2FS documentation by replacing it with an archived reference.
+
+
+### Version Update ####
+
+
+S.No	Patch Module	F2FS Module	Company	Patch Title Under Review	Patch Version	State	Date	Submitter	Patch Link	Impact on Performance	Type of Patch	Patch Description
+1	F2FS-Core	Resize / GC	Google	f2fs: don't run out of free sections in the dry run of resize_fs	V2	Accepted	01-12-2026	Daeho Jeong	V2 Series	Yes	Fix	Updates the resize dry-run migration mechanism to stop GC before free sections are exhausted. Adds repeated checkpoint and migration attempts with a five-second timeout to prevent free-section exhaustion during filesystem resizing.
+2	F2FS-Core	Device Aliasing / Checkpoint / GC	Google	f2fs: cover the checkpoint of device aliasing ioctls with gc_lock	V2	Accepted	01-12-2026	Daeho Jeong	V2 Series	No	Fix	Updates device-aliasing reserve and release operations to protect checkpoint execution using gc_lock, preventing inconsistent current-segment positions during checkpointing.
+3	F2FS-Core	Segment Management / Device Aliasing	Kernel / SKKU	f2fs: migrate all curseg types when reserving device alias	V2	New	04-12-2026	Kyuwon Cho	V2 Patch	No	Fix	Extends current-segment migration during device-alias reservation to cover additional current-segment types, preventing valid blocks from remaining in the reserved alias range.
+4	F2FS-Core	Segment Management / Device Aliasing	Kernel / SKKU	f2fs: migrate all curseg types when reserving device alias	V3	Under Review	04-12-2026	Kyuwon Cho	V3 Patch	No	Fix	Updates the migration implementation to include all current-segment types, including ATGC segments, before reserving the device-alias range.
+5	F2FS-Core	Pinned Files / Block Allocation	Kernel	f2fs: zero preallocated blocks of pinned files for unprivileged users	V2	New	05-12-2026	Hungyu Lin	V2 Series	No	Fix	Updates pinned-file preallocation handling to allow unprivileged users while ensuring preallocated blocks are zeroed to prevent exposure of previously deleted data.
+6	F2FS-Core	Compression / LZ4	Kernel	lib/lz4: vendor upstream LZ4 implementation	V3	Under Review	02-12-2026	Michal Wilczynski	V3 Series	Yes	Support / Refactoring	Updates the LZ4 implementation and includes an F2FS-specific patch to size the LZ4HC compression context according to the configured compression level.
+7	F2FS-Core	fs-verity / Inode Management	Kernel	fs-verity support for XFS with post-EOF Merkle tree	V20	Under Review	02-12-2026	Andrey Albershteyn	V20 Series	No	Support / Refactoring	Includes an F2FS-specific change replacing the private FI_VERITY_IN_PROGRESS flag with the generic VFS I_VERITY_BUILDING state.
+
+
+
+### Accepted Patches ###
+
+S.No	Patch Module	F2FS Module	Company	Patch Title - Accepted	Patch Version	Date
+1	F2FS-Core	Resize / GC	Google	f2fs: don't run out of free sections in the dry run of resize_fs	V2	01-12-2026
+2	F2FS-Core	fsync / File Size Management	Kernel	f2fs: fix to persist i_size extended inside last block for fsync	V2	27-11-2026
+3	F2FS-Core	Node Management / Inode Validation	University of North Carolina	f2fs: fix to reject inline_data inode which has blocks	V1	22-11-2026
+4	F2FS-Core	Checkpoint / fsync	Google	f2fs: write a checkpoint in fsync after the warm node log is moved	V1	15-11-2026
+5	F2FS-Core	Filesystem Feature / Sysfs	Google	f2fs: expose subpage_block feature via sysfs	V1	02-12-2026
+6	F2FS-Core	Block Management / Accounting	Google	f2fs: avoid underflow in get_available_block_count()	V1	14-11-2026
+7	F2FS-Core	Data I/O / Write BIO Management	Kernel	f2fs: fix to account entry_cnt for all write bios	V2	27-11-2026
+8	F2FS-Core	Roll-forward Recovery / Node Management	Kernel	f2fs: don't BUG_ON an inconsistent node ino in roll-forward recovery	V1	25-11-2026
+9	F2FS-Core	Device Aliasing / Checkpoint / GC	Google	f2fs: cover the checkpoint of device aliasing ioctls with gc_lock	V2	01-12-2026
+10	F2FS-Core	Segment Management / SIT	Kernel	f2fs: skip further SIT updates for already invalidated blocks	V2	07-11-2026
