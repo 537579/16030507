@@ -1,39 +1,6 @@
-### New Submitted patch ###
-
-S.No	Patch Module	F2FS Module	Company	Patch Title Under Review	Version	State	Date	Submitter	Patch Link	Impact on Performance	Type of Patch	Patch Description
-1	F2FS-Core	Metadata Cache / Data I/O / GC	Kernel	f2fs: cache: fix to submit cached DATA bio when waiting writeback of meta cache	V1*	New	01-12-2026	Chao Yu	Patch 3/6	Yes	Fix	Fixes a potential deadlock during GC and metadata-cache writeback by ensuring cached DATA BIOs are submitted when waiting for metadata-cache writeback.
-2	F2FS-Core	Memory Management / Page Cache	Kernel	f2fs: let memory-failure remove poisoned page-cache folios	V1	New	01-12-2026	Kurt Lin	Patch Link	No	Fix	Implements error_remove_folio support to allow the memory-failure subsystem to remove poisoned dirty page-cache folios instead of failing with -EBUSY.
-3	F2FS-Core	Quota Management	Kernel	f2fs: fix dirty quota page accounting during quota transitions	V1	New	02-12-2026	Amirhossein Akhlaghpour	Patch Link	No	Fix	Fixes incorrect dirty quota page accounting during quota-state transitions, preventing negative counters and potential kernel BUG during filesystem unmount.
-4	F2FS-Core	Filesystem Feature / Sysfs	Google	f2fs: expose subpage_block feature via sysfs	V1	Accepted	02-12-2026	Daeho Jeong	Patch Link	No	New Feature	Exposes the subpage_block capability through sysfs, allowing userspace utilities to determine whether the kernel supports filesystem blocks smaller than PAGE_SIZE.
-5	F2FS-Core	Superblock / Filesystem Validation	Kernel	f2fs: reject a user area smaller than one segment	V1	New	03-12-2026	Kyuwon Cho	Patch Link	No	Fix	Validates the minimum user-area size to prevent a zero segment count and subsequent divide-by-zero exception in the debugfs status interface.
-6	F2FS-Core	Sysfs / Casefold	Kernel	f2fs: sysfs: use IS_ENABLED(CONFIG_UNICODE) for linear_lookup	V1	New	04-12-2026	Pengpeng Hou	Patch Link	No	Fix	Replaces CONFIG_UNICODE preprocessor checks with IS_ENABLED(CONFIG_UNICODE) to correctly support Unicode configurations when built as a module.
-7	F2FS-Core	Documentation	Kernel	f2fs: doc: fix broken Flash Card Survey link	V1	New	05-12-2026	Hojeong Park	Patch Link	No	Documentation Fix	Fixes the broken Flash Card Survey URL in the F2FS documentation by replacing it with an archived reference.
-
-
-### Version Update ####
-
-
-S.No	Patch Module	F2FS Module	Company	Patch Title Under Review	Patch Version	State	Date	Submitter	Patch Link	Impact on Performance	Type of Patch	Patch Description
-1	F2FS-Core	Resize / GC	Google	f2fs: don't run out of free sections in the dry run of resize_fs	V2	Accepted	01-12-2026	Daeho Jeong	V2 Series	Yes	Fix	Updates the resize dry-run migration mechanism to stop GC before free sections are exhausted. Adds repeated checkpoint and migration attempts with a five-second timeout to prevent free-section exhaustion during filesystem resizing.
-2	F2FS-Core	Device Aliasing / Checkpoint / GC	Google	f2fs: cover the checkpoint of device aliasing ioctls with gc_lock	V2	Accepted	01-12-2026	Daeho Jeong	V2 Series	No	Fix	Updates device-aliasing reserve and release operations to protect checkpoint execution using gc_lock, preventing inconsistent current-segment positions during checkpointing.
-3	F2FS-Core	Segment Management / Device Aliasing	Kernel / SKKU	f2fs: migrate all curseg types when reserving device alias	V2	New	04-12-2026	Kyuwon Cho	V2 Patch	No	Fix	Extends current-segment migration during device-alias reservation to cover additional current-segment types, preventing valid blocks from remaining in the reserved alias range.
-4	F2FS-Core	Segment Management / Device Aliasing	Kernel / SKKU	f2fs: migrate all curseg types when reserving device alias	V3	Under Review	04-12-2026	Kyuwon Cho	V3 Patch	No	Fix	Updates the migration implementation to include all current-segment types, including ATGC segments, before reserving the device-alias range.
-5	F2FS-Core	Pinned Files / Block Allocation	Kernel	f2fs: zero preallocated blocks of pinned files for unprivileged users	V2	New	05-12-2026	Hungyu Lin	V2 Series	No	Fix	Updates pinned-file preallocation handling to allow unprivileged users while ensuring preallocated blocks are zeroed to prevent exposure of previously deleted data.
-6	F2FS-Core	Compression / LZ4	Kernel	lib/lz4: vendor upstream LZ4 implementation	V3	Under Review	02-12-2026	Michal Wilczynski	V3 Series	Yes	Support / Refactoring	Updates the LZ4 implementation and includes an F2FS-specific patch to size the LZ4HC compression context according to the configured compression level.
-7	F2FS-Core	fs-verity / Inode Management	Kernel	fs-verity support for XFS with post-EOF Merkle tree	V20	Under Review	02-12-2026	Andrey Albershteyn	V20 Series	No	Support / Refactoring	Includes an F2FS-specific change replacing the private FI_VERITY_IN_PROGRESS flag with the generic VFS I_VERITY_BUILDING state.
-
-
-
-### Accepted Patches ###
-
-S.No	Patch Module	F2FS Module	Company	Patch Title - Accepted	Patch Version	Date
-1	F2FS-Core	Resize / GC	Google	f2fs: don't run out of free sections in the dry run of resize_fs	V2	01-12-2026
-2	F2FS-Core	fsync / File Size Management	Kernel	f2fs: fix to persist i_size extended inside last block for fsync	V2	27-11-2026
-3	F2FS-Core	Node Management / Inode Validation	University of North Carolina	f2fs: fix to reject inline_data inode which has blocks	V1	22-11-2026
-4	F2FS-Core	Checkpoint / fsync	Google	f2fs: write a checkpoint in fsync after the warm node log is moved	V1	15-11-2026
-5	F2FS-Core	Filesystem Feature / Sysfs	Google	f2fs: expose subpage_block feature via sysfs	V1	02-12-2026
-6	F2FS-Core	Block Management / Accounting	Google	f2fs: avoid underflow in get_available_block_count()	V1	14-11-2026
-7	F2FS-Core	Data I/O / Write BIO Management	Kernel	f2fs: fix to account entry_cnt for all write bios	V2	27-11-2026
-8	F2FS-Core	Roll-forward Recovery / Node Management	Kernel	f2fs: don't BUG_ON an inconsistent node ino in roll-forward recovery	V1	25-11-2026
-9	F2FS-Core	Device Aliasing / Checkpoint / GC	Google	f2fs: cover the checkpoint of device aliasing ioctls with gc_lock	V2	01-12-2026
-10	F2FS-Core	Segment Management / SIT	Kernel	f2fs: skip further SIT updates for already invalidated blocks	V2	07-11-2026
+# /vendor/bin/set_eth_mac.sh
+F=/mnt/vendor/persist/eth_mac
+[ -s $F ] || printf '02:%s\n' "$(getprop ro.serialno | sha1sum | sed 's/\(..\)\(..\)\(..\)\(..\)\(..\).*/\1:\2:\3:\4:\5/')" > $F
+ip link set eth0 down
+ip link set eth0 address "$(cat $F)"
+ip link set eth0 up
