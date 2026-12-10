@@ -6,3 +6,8 @@ ip link set eth0 address "$(cat $F)"
 ip link set eth0 up
 
 for i in $(seq 1 20); do [ -e /sys/class/net/eth0 ] && break; sleep 0.5; done
+
+dmesg | grep -iE "set_eth_mac|avc.*eth"
+getprop init.svc.set_eth_mac            # empty = init never parsed the service
+ls -lZ /vendor/bin/set_eth_mac.sh       # must exist, be 0755, and have a vendor label
+cat /mnt/vendor/persist/eth_mac
