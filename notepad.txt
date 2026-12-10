@@ -45,3 +45,8 @@ Fix: We're patching the out-of-tree r8168 driver to take a fixed MAC through a n
 Status: Patch is written. Next steps are to validate it on target with a manual insmod, make it persistent through the boot config, confirm the MAC stays the same across reboots, and then share the MAC with IT for whitelisting.
 
 Longer term: For production units, the cleanest option is to program a unique MAC into each NIC's eFuse with Realtek's tool, or have the bootloader pass a per-device MAC.
+
+rmmod r8168
+insmod /lib/modules/r8168.ko mac_addr=02:1a:2b:3c:4d:5e
+dmesg | tail
+cat /sys/class/net/eth0/address
