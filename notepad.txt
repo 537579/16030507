@@ -11,3 +11,15 @@ dmesg | grep -iE "set_eth_mac|avc.*eth"
 getprop init.svc.set_eth_mac            # empty = init never parsed the service
 ls -lZ /vendor/bin/set_eth_mac.sh       # must exist, be 0755, and have a vendor label
 cat /mnt/vendor/persist/eth_mac
+
+static char *mac_addr;
+module_param(mac_addr, charp, 0444);
+MODULE_PARM_DESC(mac_addr, "Fixed MAC, e.g. 02:1a:2b:3c:4d:5e");
+
+/* in the MAC-init path, before the random fallback */
+if (!is_valid_ether_addr(mac_addr_buf)) {           /* use the driver's local name */
+    u8 addr[ETH_ALEN];
+
+    if (mac_addr && mac_pton(mac_addr, addr) && is_valid_ether_addr(addr))
+        memcpy(mac_addr_buf, addr, ETH_ALEN);
+}
