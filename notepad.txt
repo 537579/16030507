@@ -4,3 +4,5 @@ F=/mnt/vendor/persist/eth_mac
 ip link set eth0 down
 ip link set eth0 address "$(cat $F)"
 ip link set eth0 up
+
+for i in $(seq 1 20); do [ -e /sys/class/net/eth0 ] && break; sleep 0.5; done
