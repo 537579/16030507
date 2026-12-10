@@ -50,3 +50,21 @@ rmmod r8168
 insmod /lib/modules/r8168.ko mac_addr=02:1a:2b:3c:4d:5e
 dmesg | tail
 cat /sys/class/net/eth0/address
+#######
+static const u8 tsip_default_mac[ETH_ALEN] = {
+	0x02, 0x1a, 0x2b, 0x3c, 0x4d, 0x5e
+};
+
+	if (!is_valid_ether_addr(mac_addr)) {
+		u8 addr[ETH_ALEN];
+
+		/* module param overrides; otherwise use built-in MAC */
+		if (tsip_fixed_mac && mac_pton(tsip_fixed_mac, addr) &&
+		    is_valid_ether_addr(addr))
+			memcpy(mac_addr, addr, ETH_ALEN);
+		else
+			memcpy(mac_addr, tsip_default_mac, ETH_ALEN);
+
+		dev->addr_assign_type = NET_ADDR_PERM;
+		pr_info("r8168: TSIP fixed ether addr %pM\n", mac_addr);
+	}
