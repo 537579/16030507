@@ -36,3 +36,12 @@ MODULE_PARM_DESC(mac_addr, "Fixed MAC address, e.g. 02:1a:2b:3c:4d:5e");
 			tp->random_mac = 1;
 		}
 	}
+
+
+Root cause: Ethernet on the SM8975 target comes from a Realtek PCIe NIC (r8168 driver) on PCIe1. That NIC's eFuse/EEPROM has never been programmed with a MAC, so the driver reads 00:00:00:00:00:00 at probe. The driver treats that as invalid and generates a random MAC (Invalid ether addr → Random ether addr in dmesg). Because a new random MAC is generated on every boot, the network can't whitelist the target.
+
+Fix: We're patching the out-of-tree r8168 driver to take a fixed MAC through a new module parameter, mac_addr. At probe, if the hardware MAC is invalid, the driver now uses the provided address instead of a random one. If no valid address is provided, it keeps its old random fallback, so nothing else changes. The MAC is passed at boot (r8168.mac_addr=... on the kernel cmdline, or in modules.options), so it's applied at driver probe, before any network service starts. We dropped the userspace script approach because of SELinux and boot-timing issues.
+
+Status: Patch is written. Next steps are to validate it on target with a manual insmod, make it persistent through the boot config, confirm the MAC stays the same across reboots, and then share the MAC with IT for whitelisting.
+
+Longer term: For production units, the cleanest option is to program a unique MAC into each NIC's eFuse with Realtek's tool, or have the bootloader pass a per-device MAC.
