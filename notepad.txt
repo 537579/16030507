@@ -1,36 +1,32 @@
 ############ NEW SUBMIT ###############
 
 S.No	Patch Module	F2FS Module	Company	Patch Title Under Review	Version	State	Date	Submitter	Patch Link	Impact on Performance	Type of Patch	Patch Description
-1	F2FS-Core	Compression / Block Management	ByteDance	f2fs: reject fallocate() on compressed files with released blocks	V1	Accepted	12-12-2026	Jiahao Luo	Patch	No	Fix	Rejects fallocate() on compressed files with released blocks to prevent inconsistent block allocation and compression accounting.
-2	F2FS-Core	Data I/O / Page Cache / Tracing	Kernel	f2fs: fix to add missing trace_f2fs_writepage()	V1	Accepted	12-12-2026	Chao Yu	Patch	No	Fix	Adds the missing writepage trace event to improve visibility into F2FS page-writeback operations.
-3	F2FS-Core	Compression / Decompression	Google	f2fs: compress: avoid sleeping in atomic context in f2fs_decompress_cluster()	V1	Accepted	12-12-2026	Jan Prusakowski	Patch	No	Fix	Prevents sleeping operations from being executed in atomic context during compressed-cluster decompression.
-4	F2FS-Core	Metadata Cache / Memory Management	Google	f2fs: cache: mark cached block allocations as __GFP_RECLAIMABLE	V1	New	10-12-2026	Kelvin Zhang	Patch	Yes	Optimization	Marks cached-block allocations as reclaimable to prevent cache objects from occupying unreclaimable slabs and increasing SUnreclaim memory usage.
-5	F2FS-Core	Direct I/O / Segment Management	Samsung	f2fs: fix to keep m_last_pblk across direct write mappings	V2	Accepted	10-12-2026	Keoseong Park	Patch	Yes	Fix	Preserves the last allocated physical block across direct-write mappings to prevent incorrect block allocation.
-6	F2FS-Core	Compression / Cache Management	Kernel	f2fs: drop obsolete f2fs_compress_aops	V1	Accepted	10-12-2026	Chao Yu	Patch	No	Refactoring	Removes obsolete compression address-space operations left behind after cache conversion.
-7	F2FS-Core	Compression / Memory Management	Kernel	f2fs: make num_compress_pages independent of PAGE_SIZE	V1	Accepted	10-12-2026	Chao Yu	Patch	Yes	Optimization	Changes compression mempool sizing to use 4 KB units instead of PAGE_SIZE, ensuring consistent memory allocation across different kernel page sizes.
-8	F2FS-Core	Directory / Symlink Management	Kernel	f2fs: don't drop errors on the namei error paths (3-patch series)	V1	Under Review	10-12-2026	Chao Yu	Series	No	Fix	Corrects error handling in directory unlink and symlink operations to ensure failures are properly propagated.
-9	F2FS-Core	Roll-forward Recovery / Dentry Management	Xiaomi	f2fs: don't WARN on a dentry of a missing inode in roll-forward recovery	V1	New	09-12-2026	Zhan Xusheng	Patch	No	Fix	Replaces WARN_ON when recovery encounters a directory entry referencing a missing inode, preventing panic_on_warn crashes.
-10	F2FS-Core	Inode Management / Eviction	Kernel	f2fs: don't BUG on dirty inode in f2fs_post_evict_inode()	V1	New	09-12-2026	Vaibhav Agarwal	Patch	No	Fix	Replaces a kernel BUG on dirty inode eviction with a warning and filesystem consistency flags.
+1	Recovery	Roll-forward recovery	—	f2fs: don't WARN on a dentry of a missing inode in roll-forward recovery	v1	New	Dec 9	Zhan Xusheng	Lore	Neutral	Bug fix	Handles a missing inode during roll-forward recovery without triggering a warning.
+2	Inode Management	Eviction	—	f2fs: don't BUG on dirty inode in f2fs_post_evict_inode()	v1	New	Dec 9	Vaibhav Agarwal	Lore	Neutral	Bug fix	Replaces a kernel BUG condition with filesystem warning and error-state handling.
+3	Error Handling	Namei operations	—	f2fs: don't drop errors on the namei error paths	v1 (3-patch series)	New	Dec 10	—	Lore	Neutral	Bug fix	Preserves and propagates errors from namei-related operations.
+4	Inode Management	Cache conversion	Unisoc	f2fs: remove unused codes left by cache conversion	v2 (3-patch series)	New	Dec 11	Zhiguo Niu	Lore	Neutral	Cleanup	Removes obsolete declarations and helper functions left over from the cache conversion.
+5	Error Handling	Unlink operation	—	f2fs: return an error when the entry to unlink is not found	v2 (2-patch series)	New	Dec 11	—	Lore	Neutral	Bug fix	Returns an error when an unlink operation cannot find the requested directory entry.
+6	Extent Cache	Extent management	—	f2fs: fix incorrect FI_NO_EXTENT handling in __destroy_extent_node()	v1 (6.1.y)	New	Dec 11	—	Lore	Neutral	Stable bug fix	Corrects FI_NO_EXTENT flag handling while destroying an extent node in the stable 6.1.y tree.
+7	Compression	Fallocate	—	f2fs: reject fallocate() on compressed files with released blocks	v1	New	Dec 12	—	Lore	Neutral	Bug fix	Rejects fallocate operations on compressed files whose blocks have already been released.
 
 #################### Version Update  ###########
 
-S.No	Patch Module	F2FS Module	Company	Patch Title Under Review	Patch Version	State	Date	Submitter	Patch Link	Impact on Performance	Type of Patch	Patch Description
-1	F2FS-Core	fs-verity / Inode Management	Kernel	fs-verity support for XFS with post-EOF Merkle tree (26-patch series)	V22	Under Review	11-12-2026	Andrey Albershteyn	V22 Series	No	Support / Refactoring	Updates the cross-filesystem fs-verity series, including F2FS adoption of the generic VFS I_VERITY_BUILDING inode state.
-2	F2FS-Core	Compression / Atomic Write / Page Cache	Unisoc	f2fs: remove unused codes left by cache conversion (3-patch series)	V2	New	11-12-2026	Zhiguo Niu	V2 Series	No	Refactoring / Fix	Updates cache-conversion cleanup, atomic block accounting on write retry and folio invalidation handling.
-3	F2FS-Core	Directory / Symlink Management	Kernel	f2fs: don't drop errors on the namei error paths (3-patch series)	V2	Under Review	11-12-2026	Yifei Chu	V2 Series	No	Fix	Updates error propagation in unlink and symlink rollback paths.
-4	F2FS-Core	Compression / Memory Management	Kernel	f2fs: document num_compress_pages and make it independent of PAGE_SIZE (2-patch series)	V2	Accepted	10-12-2026	Chao Yu	V2 Series	Yes	Optimization	Documents the compression mempool parameter and makes its allocation independent of kernel PAGE_SIZE.
-5	F2FS-Core	Direct I/O / Segment Management	Samsung	f2fs: fix to keep m_last_pblk across direct write mappings	V2	Accepted	10-12-2026	Keoseong Park	V2 Patch	Yes	Fix	Updates physical block tracking across direct-write iomap mappings.
-6	F2FS-Core	Compression / Cache Management	Kernel	f2fs: drop obsolete f2fs_compress_aops	V1	New	10-12-2026	Chao Yu	Patch	No	Refactoring	Removes obsolete compression cache operations.
-7	F2FS-Core	Superblock / Quota / Metadata Cache / Atomic Write	Kernel	f2fs: fix remount, quota checkpoint, metadata-cache and atomic-write issues (6-patch series)	V2	Accepted	08-12-2026	Chao Yu	V2 Series	Yes	Fix	Updates six fixes covering remount state, quota synchronization, metadata-cache BIO submission and atomic-write data integrity.
+S.No	Patch Module	F2FS Module	Company	Patch Title Under Review	Version	State	Date	Submitter	Patch Link	Impact on Performance	Type of Patch	Patch Description
+1	Filesystem Security	fs-verity	—	fs-verity support for XFS with post-EOF Merkle tree	v22 (26-patch series)	Version Updated	Dec 11	—	Lore	Neutral	Feature / cross-filesystem	Updated series includes an F2FS change to use I_VERITY_BUILDING instead of private flags.
+2	Direct I/O	Block mapping	—	f2fs: fix to keep m_last_pblk across direct write mappings	v2	Version Updated	Dec 10	—	Lore	Potentially positive	Bug fix	Preserves m_last_pblk across direct-write mappings to maintain correct block mapping state.
 
 #################### Accepted #################
 
-3. Accepted Patches
-Acceptance date: December 11–12, 2026
-S.No	Patch Module	F2FS Module	Company	Patch Title - Accepted	Patch Version	Acceptance Date
-1	F2FS-Core	Compression / Decompression	ByteDance	f2fs: compress: avoid sleeping in atomic context in f2fs_decompress_cluster()	V1	12-12-2026
-2	F2FS-Core	Direct I/O / Segment Management / GC	Google	f2fs: fix stale data exposure on failed O_DIRECT writes (9-patch series)	Resend V1	12-12-2026
-3	F2FS-Core	Direct I/O / Compression / Data I/O	Google	f2fs: fix error handling in direct-write fallback and compression paths (5-patch series)	V1	12-12-2026
-4	F2FS-Core	File Size Management / Fallocate	Kernel	f2fs: fix to zero post-EOF data on disk in zero_range (5-patch series)	V1	12-12-2026
-5	F2FS-Core	Compression / Memory Management	Kernel	f2fs: document num_compress_pages and make it independent of PAGE_SIZE (2-patch series)	V2	11-12-2026
-6	F2FS-Core	Filesystem Documentation	Kernel	f2fs: reference F2FS_IOC_SHUTDOWN in the going-down flags comment	V1	11-12-2026
+S.No	Patch Module	F2FS Module	Company	Patch Title - Accepted	Patch Version	Date
+1	Compression	Compression cache	—	f2fs: make num_compress_pages independent of PAGE_SIZE; document num_compress_pages module parameter (2-patch series)	v2	Dec 11
+2	Compression	Compression aops	—	f2fs: drop obsolete f2fs_compress_aops	v1	Dec 11
+3	Quota / Cache / Atomic Files	Checkpoint, cache writeback and atomic files	—	F2FS fixes covering quota flush recheck, cached DATA bio submission, remount state and atomic-file handling (6-patch series)	v2	Dec 11
+4	Filesystem Layout	Device configuration	—	f2fs: reject a user area smaller than one segment	v1	Dec 11
+5	Atomic Operations	Atomic replace	—	f2fs: reject immutable and append-only files in atomic replace	v1	Dec 11
+6	Checkpoint	Debugfs statistics	—	f2fs: add checkpoint step timing statistics to debugfs	v3	Dec 11
+7	File Operations	Shutdown ioctl	—	f2fs: reference F2FS_IOC_SHUTDOWN in the going-down flags comment	v1	Dec 11
+8	Direct I/O	Data integrity	Google	f2fs: fix stale data exposure on failed O_DIRECT writes (9-patch series)	Series	Dec 12
+9	Direct I/O / Compression	Write fallback and decompression	Google	f2fs: fix error handling in direct-write fallback and compression paths (5-patch series)	Series	Dec 12
+10	Compression	Decompression	ByteDance	f2fs: compress: avoid sleeping in atomic context in f2fs_decompress_cluster()	v1	Dec 12
+11	Compression Cache	Memory allocation	Google	f2fs: cache: mark cached block allocations as __GFP_RECLAIMABLE	v1	Dec 12
+12	Writeback / Tracing	Data writeback	—	f2fs: fix to add missing trace_f2fs_writepage()	v1	Dec 12
