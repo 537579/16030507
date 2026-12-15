@@ -1,1 +1,215 @@
+<?xml version="1.0"?>
 
+<configuration>
+    <parser_instructions>
+        <!-- NOTE: entries here are used by the parser when generating output -->
+        <!-- NOTE: each filename must be on it's own line as in variable=value-->
+        WRITE_PROTECT_BOUNDARY_IN_KB=0
+        SECTOR_SIZE_IN_BYTES = 4096
+        GROW_LAST_PARTITION_TO_FILL_DISK=true
+    </parser_instructions>
+
+    <!-- NOTE: "physical_partition" are listed in order and apply to UFS devices that have physical partitions -->
+
+    <!-- This is LUN 0 - HLOS LUN" -->
+    <physical_partition>
+        <partition label="ssd" size_in_kb="8" type="2C86E742-745E-4FDD-BFD8-B6A7AC638772" bootable="false" readonly="false" filename="" />
+        <partition label="persist" size_in_kb="43008" type="6C95E238-E343-4BA8-B489-8681ED22AD0B" bootable="false" readonly="false" filename="persist.img"/>
+        <partition label="misc" size_in_kb="1024" type="82ACC91F-357C-4A68-9C8F-689E1B1A23A1" bootable="false" readonly="false" filename="misc.bin" />
+        <partition label="keystore" size_in_kb="512" type="DE7D4029-0F5B-41C8-AE7E-F6C023A02B33" bootable="false" readonly="false" filename="" />
+        <partition label="frp" size_in_kb="512" type="91B72D4D-71E0-4CBF-9B8E-236381CFF17A" bootable="false" readonly="false" filename=""/>
+        <partition label="super" size_in_kb="8388608" type="89A12DE1-5E41-4CB3-8B4C-B1441EB5DA38" bootable="false" readonly="false" filename="super.img" sparse="true"/>
+        <partition label="vbmeta_system_a" size_in_kb="64" type="1344859D-3A6A-4C14-A316-9E696B3A5400" bootable="false" readonly="true" filename="vbmeta_system.img"/>
+        <partition label="vbmeta_system_b" size_in_kb="64" type="FE3AB853-5B66-4D4A-BF85-8D90AF1C2C4A" bootable="false" readonly="true" filename=""/>
+        <partition label="metadata" size_in_kb="65536" type="988A98C9-2910-4123-AAEC-1CF6B1BC28F9" bootable="false" readonly="false" filename="metadata.img" sparse="true"/>
+        <partition label="rawdump" size_in_kb="26214400" type="66C9B323-F7FC-48B6-BF96-6F32E335A428" bootable="false" readonly="false" filename=""/>
+        <partition label="userdata" size_in_kb="14680064" type="1B81E7E6-F50D-419B-A739-2AEEF8DA3335" bootable="false" readonly="false" filename="userdata.img" sparse="true"/>
+     </physical_partition>
+
+    <!-- This is LUN 1 - Boot LUN A" -->
+    <physical_partition>        
+        <partition label="xbl_a" size_in_kb="3584" type="DEA0BA2C-CBDD-4805-B4F9-F428251C3E98" bootable="false" readonly="true" filename="xbl_sc.elf"/>
+        <partition label="xbl_config_a" size_in_kb="460" type="5A325AE4-4276-B66D-0ADD-3494DF27706A" bootable="false" readonly="false" filename="xbl_config.elf"/>
+        <partition label="multiimgqti_a" size_in_kb="32" type="846C6F05-EB46-4C0A-A1A3-3648EF3F9D0E" bootable="false" readonly="true" filename="multi_image_qti.mbn"/>
+        <partition label="multiimgoem_a" size_in_kb="64" type="E126A436-757E-42D0-8D19-0F362F7A62B8" bootable="false" readonly="true" filename="multi_image.mbn"/>
+        <partition label="apdp_a" size_in_kb="256" type="E6E98DA2-E22A-4D12-AB33-169E7DEAA507" bootable="false" readonly="false" filename="zeros_1sector.bin"/>
+		<partition label="tme_seq_patch_a" size_in_kb="8" type="9542DF23-692D-4505-A2AD-EDE82AD0B2C2" bootable="false" readonly="false" filename="sequencer_ram.elf"/>
+		<partition label="tme_fw_a" size_in_kb="1024" type="B8DF5B14-9304-442C-AAA3-10CFB51B38CE" bootable="false" readonly="false" filename="signed_firmware_soc_view.elf"/>
+		<partition label="tme_config_a" size_in_kb="128" type="A50BF003-B224-4DD8-881A-2FCC64274267" bootable="false" readonly="false" filename="tme_config.elf"/>
+		<partition label="xbl_ac_config_a" size_in_kb="128" type="AB3C2889-7AFC-4DB3-8C3F-B31829E769FC" bootable="false" readonly="false" filename="xbl_ac_config.mbn"/>
+		<partition label="pmic_psi_a" size_in_kb="2048" type="E937A578-D088-4FFD-9A17-7CE81C3EF944" bootable="false" readonly="false" filename="psi.bin"/>
+        <partition label="last_parti" size_in_kb="0" type="00000000-0000-0000-0000-000000000000" bootable="false" readonly="true" filename="" />
+    </physical_partition>
+
+    <!-- This is LUN 2 - Boot LUN B" -->
+    <physical_partition>        
+        <partition label="xbl_b" size_in_kb="3584" type="DEA0BA2C-CBDD-4805-B4F9-F428251C3E98" bootable="false" readonly="true" filename=""/>
+        <partition label="xbl_config_b" size_in_kb="460" type="5A325AE4-4276-B66D-0ADD-3494DF27706A" bootable="false" readonly="false" filename=""/>
+        <partition label="multiimgqti_b" size_in_kb="32" type="846C6F05-EB46-4C0A-A1A3-3648EF3F9D0E" bootable="false" readonly="true" filename=""/>
+        <partition label="multiimgoem_b" size_in_kb="64" type="E126A436-757E-42D0-8D19-0F362F7A62B8" bootable="false" readonly="true" filename=""/>
+        <partition label="apdp_b" size_in_kb="256" type="E6E98DA2-E22A-4D12-AB33-169E7DEAA507" bootable="false" readonly=" false" filename=""/>
+		<partition label="tme_seq_patch_b" size_in_kb="8" type="9542DF23-692D-4505-A2AD-EDE82AD0B2C2" bootable="false" readonly="false" filename=""/>
+		<partition label="tme_fw_b" size_in_kb="1024" type="B8DF5B14-9304-442C-AAA3-10CFB51B38CE" bootable="false" readonly="false" filename=""/>
+		<partition label="tme_config_b" size_in_kb="128" type="A50BF003-B224-4DD8-881A-2FCC64274267" bootable="false" readonly="false" filename=""/>
+		<partition label="xbl_ac_config_b" size_in_kb="128" type="AB3C2889-7AFC-4DB3-8C3F-B31829E769FC" bootable="false" readonly="false" filename=""/>
+		<partition label="pmic_psi_b" size_in_kb="2048" type="E937A578-D088-4FFD-9A17-7CE81C3EF944" bootable="false" readonly="false" filename=""/>	
+        <partition label="last_parti" size_in_kb="0" type="00000000-0000-0000-0000-000000000000" bootable="false" readonly="true" filename="" />
+     </physical_partition>
+
+    <!-- This is LUN 3 - OTP LUN" -->
+    <!-- QCOM development requirement: Ensure all partitions in LUN3 is a multiple of 128k 
+         Linux Android customers can ignore this requirement -->
+    <physical_partition>
+        <partition label="ALIGN_TO_128K_1" size_in_kb="104" type="FDE1604B-D68B-4BD4-973D-962AE7A1ED88" bootable="false" readonly="true" />		
+        <partition label="cdt" size_in_kb="128" type="A19F205F-CCD8-4B6D-8F1E-2D9BC24CFFB1" bootable="false" readonly="true" filename="" />
+        <partition label="ddr" size_in_kb="1024" type="20A0C19C-286A-42FA-9CE7-F64C3226A794" bootable="false" readonly="true" filename="zeros_6sectors.bin" />
+        <partition label="last_parti" size_in_kb="0" type="00000000-0000-0000-0000-000000000000" bootable="false" readonly="true" filename="" />
+    </physical_partition>
+
+   <!-- This is LUN 4 - Protected Read-only LUN" -->
+     <physical_partition>
+        <!-- These are the 'A' partition's needed for the A/B boot/ota update feature. If you add something to this section remember to add it to B as well
+        Partition's that are expected to be OTA upgradable require a A and B version. If the partition you are adding is not expected to be OTA upgradable
+        please add it after the 'B' partition list. If you do need to add a OTA upgradable partition please notify the linux team as well." -->
+        <partition label="uefi_a" size_in_kb="5120" type="400FFDCD-22E0-47E7-9A23-F16ED9382388" bootable="false" readonly="true" filename="uefi.elf"/>
+        <partition label="uefi_dtb_a" size_in_kb="400" type="C84D3B5E-EF34-4FA4-8118-30EAE18D3FA6" bootable="false" readonly="true" filename="uefi_dtbs.elf"/>
+        <partition label="aop_a" size_in_kb="580" type="D69E90A5-4CAB-0071-F6DF-AB977F141A7F" bootable="false" readonly="true" filename="aop.mbn"/>
+        <partition label="aop_config_a" size_in_kb="512" type="3D12F234-C882-4B46-A20C-17D52C8FC03D" bootable="false" readonly="true" filename="aop_devcfg.mbn"/>
+        <partition label="tz_a" size_in_kb="8192" type="A053AA7F-40B8-4B1C-BA08-2F68AC71A4F4" bootable="false" readonly="true" filename="tz.mbn"/>
+        <partition label="tz_qti_config_a" size_in_kb="200" type="71af1e14-ae35-4184-8ea2-7809235bf8d7" bootable="false" readonly="true" filename="tz_qti_config.mbn"/>
+        <partition label="tz_oem_config_a" size_in_kb="190" type="F65D4B16-343D-4E25-AAFC-BE99B6556A6D" bootable="false" readonly="false" filename="tz_oem_config.mbn"/>
+        <partition label="bl31_a" size_in_kb="1024" type="F65D4B16-343D-4E25-AAFC-BE99B6556A6E" bootable="false" readonly="false" filename="bl31.mbn"/>
+		<partition label="hyp_a" size_in_kb="8192" type="E1A6A689-0C8D-4CC6-B4E8-55A4320FBD8A" bootable="false" readonly="false" filename="hypvm.mbn"/>
+        <partition label="hyp_config_a" size_in_kb="8192" type="11cc34f0-57b0-4440-a3e2-e8fd543c4ae8" bootable="false" readonly="false" filename="devcfg_hyp.mbn"/>
+        <partition label="securestorage_a" size_in_kb="3072" type="889578FD-F300-494D-8A97-C84F54B38EC5" bootable="false" readonly="true" filename=""/>
+        <partition label="hwcrypto_a" size_in_kb="3072" type="52D487C8-14E9-4E37-B30A-739FBDECA4B9" bootable="false" readonly="true" filename=""/>
+        <partition label="authmgr_a" size_in_kb="3072" type="9D7BCAC0-40CF-4C93-8019-6859F8106636" bootable="false" readonly="true" filename=""/>
+		<partition label="storage_data_td" size_in_kb="2048" type="EC10E738-1833-46E4-938A-41695BEC79F7" bootable="false" readonly="true" filename=""/>
+        <partition label="storage_data_tdp" size_in_kb="2048" type="9B0D29F1-C885-4C30-B1C5-6834E33873F0" bootable="false" readonly="true" filename=""/>
+        <partition label="modem_a" size_in_kb="358400" type="CD6CDFAB-B3F7-46C6-BFFE-1A1D2B8B7BA0" bootable="false" readonly="true" filename="NON-HLOS.bin"/>
+        <partition label="bluetooth_a" size_in_kb="8192" type="6cb747f1-c2ef-4092-add0-ca39f79c7af4" bootable="false" readonly="true" filename="BTFM.bin"/>
+        <partition label="dsp_a" size_in_kb="98304" type="7EFE5010-2A1A-4A1A-B8BC-990257813512" bootable="false" readonly="true" filename="dspso.bin"/>
+        <partition label="keymaster_a" size_in_kb="10240" type="A11D2A7C-D82A-4C2F-8A01-1805240E6626" bootable="false" readonly="true" filename="keymint.mbn"/>
+        <partition label="spuservice_a" size_in_kb="128" type="7184C01F-26D7-409F-8A49-EAE8EC949A7C" bootable="false" readonly="true" filename="spu_service.mbn"/>
+        <partition label="boot_a" size_in_kb="98304" type="20117F86-E985-4357-B9EE-374BC1D8487D" bootable="false" readonly="false" filename="boot.img" />
+        <partition label="qupfw_a" size_in_kb="100" type="21d1219f-2ed1-4ab4-930a-41a16ae75f7f" bootable="false" readonly="false" filename="qupv3fw.elf"/>
+        <partition label="vbmeta_a" size_in_kb="64" type="4b7a15d6-322c-42ac-8110-88b7da0c5d77" bootable="false" readonly="true" filename="vbmeta.img"/>
+        <partition label="dtbo_a" size_in_kb="73728" type="24d0d418-d31d-4d8d-ac2c-4d4305188450" bootable="false" readonly="false" filename="dtbo.img"/> 
+        <partition label="uefisecapp_a" size_in_kb="2048" type="BE8A7E08-1B7A-4CAE-993A-D5B7FB55B3C2" bootable="false" readonly="false" filename="uefi_sec.mbn"/>
+        <partition label="imagefv_a" size_in_kb="2048" type="17911177-C9E6-4372-933C-804B678E666F" bootable="false" readonly="false" system="true" filename="imagefv.elf"/>
+        <partition label="shrm_lp5_a" size_in_kb="256" type="CB74CA22-2F0D-4B82-A1D6-C4213F348D73" bootable="false" readonly="true" filename="shrm_lp5.elf"/>
+        <partition label="shrm_lp6_a" size_in_kb="256" type="C3ED6D94-A647-4851-A6D6-B66EAA16904C" bootable="false" readonly="true" filename="shrm_lp6.elf"/>
+        <partition label="dcb_a" size_in_kb="2048" type="DE7DE999-9F12-473E-A098-7040A96F0711" bootable="false" readonly="true" filename="dcb.bin"/>	
+        <partition label="vm-bootsys_a" size_in_kb="550000" type="7B034C58-8AFC-4974-9444-B03FBEE85236" bootable="false" readonly="false" filename="vm-bootsys.img" sparse="true"/>
+        <partition label="qtvm_dtbo_a" size_in_kb="5120" type="98b4fe01-5351-4f0e-b80e-9c3dc8676717" bootable="false" readonly="false" filename="qtvm-dtbo.img" />
+        <partition label="cpucp_a" size_in_kb="1024" type="1E8615BD-6D8C-41AD-B3EA-50E8BF40E43F" bootable="false" readonly="true" filename="cpucp.elf"/>
+        <partition label="featenabler_a" size_in_kb="128" type="741813D2-8C87-4465-8C69-032C771CCCE7" bootable="false" readonly="false" filename="featenabler.mbn"/>
+        <partition label="vendor_boot_a" size_in_kb="98304" type="6d286a7f-9f1e-46b3-acf4-96a0591fe66f" bootable="false" readonly="false" filename="vendor_boot.img"/>
+        <partition label="qmcs" size_in_kb="30720" type="358740b1-34bd-4e4c-9656-3454f0a8fdd9" bootable="false" readonly="false" filename=""/>
+        <partition label="qweslicstore_a" size_in_kb="256" type="7BAB3C93-5F73-4D02-B8CB-5B9F899D29A8" bootable="false" readonly="true" filename="" />
+        <partition label="xbl_ramdump_a" size_in_kb="2048" type="0382F197-E41F-4E84-B18B-0B564AEAD875" readonly="false" bootable="false" filename="xbl_ramdump.elf"/>
+        <partition label="init_boot_a" size_in_kb="8192" type="E5B0F3F7-6606-43DA-BCE1-84DC0A239DDD" bootable="false" readonly="false" filename="init_boot.img"/>
+        <partition label="cpucp_dtb_a" size_in_kb="64" type="6C6018BC-4FBE-40C5-B148-4BCB1DB23748" bootable="false" readonly="true" filename="cpucp_dtbs.elf"/>
+        <partition label="pvmfw_a" size_in_kb="1024" type="F26E5B94-3EEC-489E-BDDA-0FFE33AB82A8" bootable="false" readonly="true" filename="pvmfw.img"/>
+        <partition label="soccp_a" size_in_kb="8192" type="e654e00b-f88a-452a-bb07-3e5f6ff94927" bootable="false" readonly="true" filename="soccp.bin"/>
+        <partition label="soccp_debug_a" size_in_kb="512" type="95825EE7-01DD-4A7C-A9EE-8C37B997FEC4" bootable="false" readonly="true" filename=""/>
+        <partition label="soccp_dcd_a" size_in_kb="24" type="D67CC91F-B88A-43FA-9B3A-12EF5A1892DC" bootable="false" readonly="true" filename=""/>
+        <partition label="pdp_a" size_in_kb="512" type="4D65EF4C-6B68-4563-80B5-2B079A9E649B" bootable="false" readonly="true" filename="pdp.elf"/>
+        <partition label="pdp_cdb_a" size_in_kb="128" type="39F567C2-CBAA-4378-A88A-F1912512CE10" bootable="false" readonly="true" filename="pdp_cdb.elf"/>
+		<partition label="tz_ac_config_a" size_in_kb="256" type="7437f5b5-215f-4e08-927a-f49f53cc1f5d" bootable="false" readonly="true" filename="tz_ac_config.mbn"/>
+		<partition label="hyp_ac_config_a" size_in_kb="256" type="05e0ca06-3f20-49c4-8b82-ac560268f2ae" bootable="false" readonly="true" filename="hyp_ac_config.mbn"/>
+        <partition label="dcp_a" size_in_kb="8192" type="17159dd5-23da-4370-914e-958e732d6d2d" bootable="false" readonly="true" filename="dcp.bin"/>
+        <partition label="secretkeeper_a" size_in_kb="8192" type="fff96a78-c4d2-4715-8bb9-72395a5c3286" bootable="false" readonly="true" filename="secretkeeper.mbn"/>
+        <partition label="pvmfw_signed_a" size_in_kb="1024" type="dce2e6ca-ea9c-4c4e-9729-179086be8733" bootable="false" readonly="true" filename=""/>
+		<partition label="android_esp_a" size_in_kb="4096" type="C12A7328-F81F-11D2-BA4B-00A0C93EC93B" bootable="false" readonly="true" filename="abl.elf"/>
+        <partition label="qecp_a" size_in_kb="5120" type="F84D2B4D-E163-4E02-919E-BF8F8C783D00" bootable="false" readonly="true" filename="qecp.mbn"/>
+        <partition label="dcd_oem_a" size_in_kb="5120" type="6CB3F507-B41B-442C-8DB4-05A1DE5BDFC9" bootable="false" readonly="true" filename="dcd_oem.mbn"/>
+		<partition label="vplan_a" size_in_kb="2048" type="98020D08-172F-4D2A-B584-169649631BFA" bootable="false" readonly="true" filename="vp_fw.elf"/>
+		<partition label="vplan_mini_a" size_in_kb="256" type="7B22247A-B91D-4F54-95D0-4B67DFDD217A" bootable="false" readonly="true" filename="vp_fw_mini.elf"/>
+        <!-- These are the 'B' partition's needed for the A/B boot/ota update feature. A and B partitions must have differrent GUID's. For convinience sake
+         we keep all the B partitions with the same GUID" -->
+        <partition label="uefi_b" size_in_kb="5120" type="9F234B5B-0EFB-4313-8E4C-0AF1F605536B" bootable="false" readonly="true" filename=""/>
+        <partition label="uefi_dtb_b" size_in_kb="400" type="F51A41B5-435F-4710-88AE-565B170CF7AB" bootable="false" readonly="true" filename=""/>
+        <partition label="aop_b" size_in_kb="580" type="77036CD4-03D5-42BB-8ED1-37E5A88BAA34" bootable="false" readonly="false" filename=""/>
+        <partition label="aop_config_b" size_in_kb="512" type="77036CD4-03D5-42BB-8ED1-37E5A88BAA34" bootable="false" readonly="false" filename=""/>
+        <partition label="tz_b" size_in_kb="8192" type="77036CD4-03D5-42BB-8ED1-37E5A88BAA34" bootable="false" readonly="false" filename=""/>
+        <partition label="tz_qti_config_b" size_in_kb="200" type="77036CD4-03D5-42BB-8ED1-37E5A88BAA34" bootable="false" readonly="false" filename=""/>
+        <partition label="tz_oem_config_b" size_in_kb="190" type="77036CD4-03D5-42BB-8ED1-37E5A88BAA34" bootable="false" readonly="false" filename=""/>
+        <partition label="bl31_b" size_in_kb="1024" type="CB984C52-F4C1-467C-83A3-EE65F4996C49" bootable="false" readonly="false" filename=""/>
+		<partition label="hyp_b" size_in_kb="8192" type="77036CD4-03D5-42BB-8ED1-37E5A88BAA34" bootable="false" readonly="false" filename=""/>
+        <partition label="hyp_config_b" size_in_kb="8192" type="77036CD4-03D5-42BB-8ED1-37E5A88BAA35" bootable="false" readonly="false" filename=""/>
+		<partition label="modem_b" size_in_kb="358400" type="08E98E12-0ACF-4D3F-B881-E7A2D87949DF" bootable="false" readonly="true" filename=""/>	
+		<partition label="bluetooth_b" size_in_kb="8192" type="77036CD4-03D5-42BB-8ED1-37E5A88BAA34" bootable="false" readonly="true" filename=""/>
+		<partition label="dsp_b" size_in_kb="98304" type="77036CD4-03D5-42BB-8ED1-37E5A88BAA34" bootable="false" readonly="true" filename=""/>
+        <partition label="keymaster_b" size_in_kb="10240" type="77036CD4-03D5-42BB-8ED1-37E5A88BAA34" bootable="false" readonly="true" filename=""/>
+        <partition label="spuservice_b" size_in_kb="128" type="77036CD4-03D5-42BB-8ED1-37E5A88BAA34" bootable="false" readonly="true" filename=""/>
+        <partition label="boot_b" size_in_kb="98304" type="77036CD4-03D5-42BB-8ED1-37E5A88BAA34" bootable="false" readonly="false" filename=""/>
+        <partition label="qupfw_b" size_in_kb="100" type="77036CD4-03D5-42BB-8ED1-37E5A88BAA34" bootable="false" readonly="false" filename=""/>
+        <partition label="vbmeta_b" size_in_kb="64" type="77036CD4-03D5-42BB-8ED1-37E5A88BAA34" bootable="false" readonly="true" filename=""/>
+        <partition label="dtbo_b" size_in_kb="73728" type="77036CD4-03D5-42BB-8ED1-37E5A88BAA34" bootable="false" readonly="false" filename="" />
+        <partition label="uefisecapp_b" size_in_kb="2048" type="77036CD4-03D5-42BB-8ED1-37E5A88BAA34" bootable="false" readonly="false" filename=""/>
+        <partition label="imagefv_b" size_in_kb="2048" type="77036CD4-03D5-42BB-8ED1-37E5A88BAA34" bootable="false" readonly="false" system="true" filename=""/>
+        <partition label="shrm_lp5_b" size_in_kb="256" type="F3D728AB-0E55-4DA3-8B9B-312F32DB1572" bootable="false" readonly="true" filename=""/>
+        <partition label="shrm_lp6_b" size_in_kb="256" type="DA7C54C0-762D-4CCB-8084-1C65D15B67F5" bootable="false" readonly="true" filename=""/>
+        <partition label="dcb_b" size_in_kb="2048" type="CD2B54F7-CAFA-4530-AAF5-A17C3B629579" bootable="false" readonly="true" filename=""/>
+        <partition label="vm-bootsys_b" size_in_kb="550000" type="77036CD4-03D5-42BB-8ED1-37E5A88BAA34" bootable="false" readonly="false" filename=""/>
+        <partition label="qtvm_dtbo_b" size_in_kb="5120" type="77036CD4-03D5-42BB-8ED1-37E5A88BAA34" bootable="false" readonly="false" filename="" />
+        <partition label="cpucp_b" size_in_kb="1024" type="77036CD4-03D5-42BB-8ED1-37E5A88BAA34" bootable="false" readonly="true" filename=""/>
+        <partition label="featenabler_b" size_in_kb="128" type="77036CD4-03D5-42BB-8ED1-37E5A88BAA34" bootable="false" readonly="false" filename=""/>
+		<partition label="securestorage_b" size_in_kb="3072" type="8AEABD54-C224-4A0D-B966-72A3653F20A6" bootable="false" readonly="true" filename=""/>
+        <partition label="hwcrypto_b" size_in_kb="3072" type="EC4B1C0A-6D8B-43D9-8E78-37F0EF15EB4F" bootable="false" readonly="true" filename=""/>
+        <partition label="authmgr_b" size_in_kb="3072" type="AE97D6F0-26BF-4B82-8A44-112811440DC2" bootable="false" readonly="true" filename=""/>
+		<partition label="vendor_boot_b" size_in_kb="98304" type="77036CD4-03D5-42BB-8ED1-37E5A88BAA34" bootable="false" readonly="false" filename=""/>
+        <partition label="qweslicstore_b" size_in_kb="256" type="77036CD4-03D5-42BB-8ED1-37E5A88BAA34" bootable="false" readonly="true" filename=""/>
+        <partition label="xbl_ramdump_b" size_in_kb="2048" type="C3E58B09-ABCB-42EA-9F0C-3FA453FA892E" readonly="false" bootable="false" filename=""/>
+        <partition label="init_boot_b" size_in_kb="8192" type="77036CD4-03D5-42BB-8ED1-37E5A88BAA34" bootable="false" readonly="false" filename=""/>
+        <partition label="cpucp_dtb_b" size_in_kb="64" type="57213A2B-39DE-4184-97DE-645D37913E4E" bootable="false" readonly="true" filename=""/>
+        <partition label="pvmfw_b" size_in_kb="1024" type="6E5554C2-EAF7-4E75-BF14-BA2E3CC13D3C" bootable="false" readonly="true" filename=""/>
+        <partition label="soccp_b" size_in_kb="8192" type="B842FDD7-8ED5-4DAA-A755-D0B43FFF21E6" bootable="false" readonly="true" filename=""/>
+        <partition label="soccp_debug_b" size_in_kb="512" type="88CE4B5F-616E-4549-B875-565DAD984951" bootable="false" readonly="true" filename=""/>
+        <partition label="soccp_dcd_b" size_in_kb="24" type="BF795A2C-F2EA-4110-85EA-95CC43FE1532" bootable="false" readonly="true" filename=""/>
+        <partition label="pdp_b" size_in_kb="512" type="23BC2066-6DF0-4869-B84D-84B6247E3C53" bootable="false" readonly="true" filename=""/>
+        <partition label="pdp_cdb_b" size_in_kb="128" type="C49242AA-4C04-43C5-9E81-817AF9C23AD5" bootable="false" readonly="true" filename=""/>
+        <partition label="tz_ac_config_b" size_in_kb="256" type="77036CD4-03D5-42BB-8ED1-37E5A88BAA34" bootable="false" readonly="true" filename=""/>
+        <partition label="hyp_ac_config_b" size_in_kb="256" type="77036CD4-03D5-42BB-8ED1-37E5A88BAA34" bootable="false" readonly="true" filename=""/>
+        <partition label="dcp_b" size_in_kb="8192" type="77036CD4-03D5-42BB-8ED1-37E5A88BAA34" bootable="false" readonly="true" filename=""/>
+        <partition label="secretkeeper_b" size_in_kb="8192" type="77036CD4-03D5-42BB-8ED1-37E5A88BAA34" bootable="false" readonly="true" filename=""/>
+        <partition label="pvmfw_signed_b" size_in_kb="1024" type="3969e4ea-da68-40b2-b679-ebff10d64aff" bootable="false" readonly="true" filename=""/>
+		<partition label="android_esp_b" size_in_kb="4096" type="77036CD4-03D5-42BB-8ED1-37E5A88BAA34" bootable="false" readonly="true" filename=""/>
+        <partition label="qecp_b" size_in_kb="5120" type="A4548F20-8E8B-4630-857D-B74235FD727A" bootable="false" readonly="true" filename=""/>
+        <partition label="dcd_oem_b" size_in_kb="5120" type="CA4074B1-7DAE-4E3A-BFDF-7C8AEED76C5D" bootable="false" readonly="true" filename=""/>
+		<partition label="vplan_b" size_in_kb="2048" type="85E252FF-1EA5-42EB-BD45-B29D1A101987" bootable="false" readonly="true" filename=""/>
+		<partition label="vplan_mini_b" size_in_kb="256" type="312DD5F7-405C-42DB-8CE3-0CC85C6792C7" bootable="false" readonly="true" filename=""/>
+        <!-- These are non A/B partitions. In a A/B build these would not be updated via a OTA update -->
+        <partition label="devinfo" size_in_kb="4" type="65ADDCF4-0C5C-4D9A-AC2D-D90B5CBFCD03" bootable="false" readonly="true" filename=""/>
+        <partition label="toolsfv" size_in_kb="1024" type="97745ABA-135A-44C3-9ADC-05616173C24C" bootable="false" readonly="true" filename="tools.fv"/>
+        <partition label="logfs" size_in_kb="8192" type="BC0330EB-3410-4951-A617-03898DBE3372" bootable="false" readonly="false" filename=""/>
+        <partition label="logdump" size_in_kb="524288" type="5AF80809-AABB-4943-9168-CDFC38742598" readonly="false" bootable="false" filename=""/>
+        <partition label="storsec" size_in_kb="128" type="02DB45FE-AD1B-4CB6-AECC-0042C637DEFA" bootable="false" readonly="true" filename="storsec.mbn"/>
+        <partition label="uefivarstore" size_in_kb="512" type="165BD6BC-9250-4AC8-95A7-A93F4A440066" bootable="false" readonly="true" filename=""/>
+        <partition label="secdata" size_in_kb="40" type="76cfc7ef-039d-4e2c-b81e-4dd8c2cb2a93" bootable="false" readonly="true" filename=""/> 
+        <partition label="vm-persist" size_in_kb="235520" type="15f54a44-cb65-4cc5-92de-38b13485bfdf" bootable="false" readonly="false" filename="vm-persist.img" sparse="true"/>
+        <partition label="mdcompress" size_in_kb="20480" type="c6a5a9f5-86cd-4bea-a2ca-6c58644b0da8" bootable="false" readonly="true" filename=""/> 
+        <partition label="connsec" size_in_kb="128" type="6a716f7c-b68a-4977-9afe-452be73594a6" bootable="false" readonly="true" filename=""/>
+        <partition label="tzsc" size_in_kb="128" type="478dea49-abe9-4391-85df-bf4bc2eb08f6" bootable="false" readonly="true" filename=""/>
+        <partition label="spunvm" size_in_kb="32768" type="e42e2b4c-33b0-429b-b1ef-d341c547022c" bootable="false" readonly="false" filename=""/>
+        <partition label="xbl_sc_test_mode" size_in_kb="64" type="91FDD2B9-8ED3-4176-BC42-260F2E34D04A" bootable="false" readonly="false" filename=""/>
+        <partition label="xbl_sc_logs" size_in_kb="128" type="F7EECB66-781A-439A-8955-70E12ED4A7A0" bootable="false" readonly=" false" filename=""/>
+	    <partition label="dpm" size_in_kb="8" type="A7A4F43A-888F-4913-8C2B-E1BC64BCE08F" bootable="false" readonly="true" filename=""/>
+		<partition label="qwesliccache" size_in_kb="36" type="7DDC813A-E88A-491A-95DC-4811A869D313" bootable="false" readonly="false" filename=""/>		 
+        <partition label="last_parti" size_in_kb="0" type="00000000-0000-0000-0000-000000000000" bootable="false" readonly="true" filename="" />
+    </physical_partition>
+    
+    <!-- This is LUN 5 - Protected Read-write LUN" -->
+    <!-- QCOM development requirement: Ensure all partitions in LUN5 is a multiple of 128k.
+         Linux Android customers can ignore this requirement -->
+    <physical_partition>
+        <partition label="ALIGN_TO_128K_2" size_in_kb="104" type="6891a3b7-0ccc-4705-bb53-2673cac193bd" bootable="false" readonly="true" /> 
+        <partition label="modemst1" size_in_kb="6656" type="EBBEADAF-22C9-E33B-8F5D-0E81686A68CB" bootable="false" readonly="false" filename=""/>
+        <partition label="modemst2" size_in_kb="6656" type="0A288B1F-22C9-E33B-8F5D-0E81686A68CB" bootable="false" readonly="false" filename=""/>
+        <partition label="fsg" size_in_kb="6656" type="638FF8E2-22C9-E33B-8F5D-0E81686A68CB" bootable="false" readonly="true" filename=""/>
+        <partition label="fsc" size_in_kb="128" type="57B90A16-22C9-E33B-8F5D-0E81686A68CB" bootable="false" readonly="false" filename=""/>
+        <partition label="fs_bkup" size_in_kb="6656" type="69FD221A-0C2F-46A1-AAEF-63D364675004" bootable="false" readonly="false" filename=""/>
+        <partition label="last_parti" size_in_kb="0" type="00000000-0000-0000-0000-000000000000" bootable="false" readonly="true" filename="" />
+    </physical_partition>
+</configuration>
