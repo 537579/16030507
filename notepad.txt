@@ -1,17 +1,14 @@
-1	F2FS-Core	Compression	ByteDance	f2fs: compress: avoid sleeping in atomic context in f2fs_decompress_cluster()	v1	Dec 12
-2	F2FS-Core	Cache	Google	f2fs: cache: mark cached block allocations as __GFP_RECLAIMABLE	v1	Dec 12
-3	F2FS-Core	Writeback / Tracing	—	f2fs: fix to add missing trace_f2fs_writepage()	v1	Dec 12
-4	F2FS-Core	Direct I/O / Compression	Google	f2fs: fix error handling in direct-write fallback and compression paths	v1 series (5 patches)	Dec 12
-5	F2FS-Core	Direct I/O	Google	f2fs: fix stale data exposure on failed O_DIRECT writes	RESEND series (9 patches)	Dec 12
-6	F2FS-Core	Compression	—	f2fs: drop obsolete f2fs_compress_aops	v1	Dec 11
-7	F2FS-Core	Compression	—	f2fs: doc: add document for num_compress_pages module parameter; make num_compress_pages independent of PAGE_SIZE	v2 series (2 patches)	Dec 11
-8	F2FS-Core	Post-EOF Handling	—	f2fs: fix to zero post-EOF data on disk in zero_range	v1 series (5 patches)	Dec 11
-9	F2FS-Core	Ioctl Permissions	—	f2fs: require write permission for ioctls that change per-file state	v3 series (3 patches)	Dec 11
-10	F2FS-Core	Direct I/O / Block Mapping	Samsung	f2fs: fix to keep m_last_pblk across direct write mappings	v2	Dec 11
-11	F2FS-Core	Quota / Checkpoint	—	f2fs: fix to recheck quota flush after taking node_change in checkpoint	v2 (part of 6-patch series)	Dec 11
-12	F2FS-Core	Device Geometry	SKKU	f2fs: reject a user area smaller than one segment	v1	Dec 11
-13	F2FS-Core	Atomic Replace	—	f2fs: reject immutable and append-only files in atomic replace	v1	Dec 11
-14	F2FS-Core	Checkpoint / Debugging	Independent	f2fs: add checkpoint step timing statistics to debugfs	v3	Dec 11
-15	F2FS-Core	Block Accounting	Xiaomi	f2fs: fix unsigned underflow in has_enough_free_blks()	v1	Dec 11
-16	F2FS-Core	Secure Trim	—	f2fs: reject immutable and append-only files in secure trim	v1	Dec 11
-17	F2FS-Core	Ioctl Documentation	Independent	f2fs: reference F2FS_IOC_SHUTDOWN in the going-down flags comment	v1	Dec 11
+sm8850_optimized_partition_ext_nole.xml
+sm8850_optimized_partition_ext.xml
+
+
+sm8975_partition_ext_nole.xml
+sm8975_partition_ext.xml
+
+
+
+i need to change few Android partitions size in UFS LUN for performance evaluation in SM8975.
+Refer partition.xml from SM8850 and setup partitions size for SM8975.
+Also, change the LUN size configuration in SM8975 provisioning file, it should match with total size of all partitions within the LUN.
+
+Im attaching the both SM8850 and SM8975 image directory file size information's for the reference  
