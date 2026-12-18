@@ -1,14 +1,7 @@
-sm8850_optimized_partition_ext_nole.xml
-sm8850_optimized_partition_ext.xml
-
-
-sm8975_partition_ext_nole.xml
-sm8975_partition_ext.xml
-
-
-
-i need to change few Android partitions size in UFS LUN for performance evaluation in SM8975.
-Refer partition.xml from SM8850 and setup partitions size for SM8975.
-Also, change the LUN size configuration in SM8975 provisioning file, it should match with total size of all partitions within the LUN.
-
-Im attaching the both SM8850 and SM8975 image directory file size information's for the reference  
+| S.No | Patch Module | F2FS Module | Company | Patch Title Under Review | Version | State | Date | Submitter | Patch Link | Impact on Performance | Type of Patch | Patch Description |
+|---:|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | F2FS-Core | Namei / Dentry Cache | — | f2fs: fix to drop stale dentries when dirsync checkpoint fails | v1 | Under Review | Dec 17 | Chao Yu | Patch | No | Fix | Drops stale dentries when unlink, rename, or related directory operations modify the directory but the subsequent dirsync checkpoint fails. |
+| 2 | F2FS-Core | Checkpoint / Garbage Collection | — | f2fs: flush dirty nodes on FG_GC -ENODATA when free sections are low | v2 | Under Review | Dec 16 | Jaegeuk Kim | Patch v2 | Yes | Fix | Flushes a section of dirty node pages when foreground GC cannot find a victim and free sections are running low, allowing GC or checkpointing to reclaim space. |
+| 3 | F2FS-Core | Compression | — | f2fs: fix to validate blkaddr in f2fs_write_compressed_pages() | v1 | Under Review | Dec 16 | Chao Yu | Patch | No | Fix | Validates compressed-cluster block addresses against the main area before invalidating or rewriting blocks, preventing out-of-bounds accesses and filesystem corruption. |
+| 4 | F2FS-Core | Fsync / Node Writeback | Independent | f2fs: wait for node writeback completion under FSYNC_MODE_STRICT | v1 | Under Review | Dec 16 | Jingbo Fan | Patch | Yes | Fix | Ensures regular fsync/fdatasync waits for node writeback completion and does not incorrectly skip the required flush, preserving acknowledged data across power loss. |
+| 5 | F2FS-Core | Statx / Project Quota | — | statx: add STATX_PROJID to return project ID | v1 series (5 patches; F2FS patch 4/5) | Under Review | Dec 16 | — | Series | No | Feature | Adds project-ID reporting through statx. The series includes an F2FS-specific patch to report the project ID and PROJINHERIT attribute. |
