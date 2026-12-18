@@ -5,3 +5,19 @@
 | 3 | F2FS-Core | Compression | — | f2fs: fix to validate blkaddr in f2fs_write_compressed_pages() | v1 | Under Review | Dec 16 | Chao Yu | Patch | No | Fix | Validates compressed-cluster block addresses against the main area before invalidating or rewriting blocks, preventing out-of-bounds accesses and filesystem corruption. |
 | 4 | F2FS-Core | Fsync / Node Writeback | Independent | f2fs: wait for node writeback completion under FSYNC_MODE_STRICT | v1 | Under Review | Dec 16 | Jingbo Fan | Patch | Yes | Fix | Ensures regular fsync/fdatasync waits for node writeback completion and does not incorrectly skip the required flush, preserving acknowledged data across power loss. |
 | 5 | F2FS-Core | Statx / Project Quota | — | statx: add STATX_PROJID to return project ID | v1 series (5 patches; F2FS patch 4/5) | Under Review | Dec 16 | — | Series | No | Feature | Adds project-ID reporting through statx. The series includes an F2FS-specific patch to report the project ID and PROJINHERIT attribute. |
+
+######################################################################
+
+S.No	Patch Module	F2FS Module	Company	Patch Title – Accepted	Patch Version	Date
+1	F2FS-Core	Fsync / Node Writeback	—	f2fs: drop data area in folio.private layout	v1	Dec 17
+2	F2FS-Core	Segment Allocation / Locking	—	f2fs: do not sleep under segmap_lock in get_new_segment()	v1	Dec 17
+3	F2FS-Core	In-Place Update / Bio Handling	—	f2fs: detach remaining IPU bio on error in f2fs_inplace_write_data()	v1	Dec 16
+4	F2FS-Core	Cache / Reference Counting	—	f2fs: cache: use refcount_t for f2fs_cached_block.refcount	v2	Dec 16
+5	F2FS-Core	Garbage Collection / Current Segment	—	f2fs: fix to check curseg w/ sentry_lock in do_garbage_collect()	v1	Dec 16
+6	F2FS-Core	Remount / IPU Policy	Unisoc	f2fs: fix LFS remount failure with ipu_policy=NOCACHE	v1	Dec 17
+7	F2FS-Core	Free-Space Accounting	—	f2fs: fix swapped arguments in __get_secs_required()	v1 (patch 1/2)	Dec 15
+8	F2FS-Core	Multi-device Resize	Google	f2fs: fix multi-device resize div-by-zero	v1	Dec 15
+9	F2FS-Core	Discard / Segment Management	Samsung	f2fs: do not discard valid segments with discard_unit=section	v1	Dec 15
+10	F2FS-Core	Casefolding	—	f2fs: fold casefolded names of F2FS_NAME_LEN bytes or more	v2	Dec 15
+11	F2FS-Core	Roll-forward Recovery	—	f2fs: don't WARN on a dentry of a missing inode in roll-forward recovery	v1	Dec 15
+12	F2FS-Core	Documentation	—	f2fs: doc: fix broken Flash Card Survey link	v1	Dec 15
