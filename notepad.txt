@@ -1,2 +1,4 @@
-1	F2FS-Core	Quota / Synchronization	—	f2fs: quota: don't lock the quota file in sync for journalled quota	v1	Under Review	Dec 19	Sasha Levin	Patch	Yes	Fix	Avoids taking the quota file's inode lock during journalled quota synchronization. This addresses a lock-order inversion involving gc_lock, checkpointing and the quota file, which can cause filesystem hangs. lore-kernel.gnuweeb.org
-2	F2FS-Core	Node Writeback	—	f2fs: remove invalid error path in __write_node_folio()	v1	Under Review	Dec 18	Chao Yu	Patch	No	Fix	Removes an invalid recovery path for a NULL_ADDR NAT block address. The patch relies on the earlier folio-mapping validation and uses f2fs_bug_on() to catch an impossible condition.
+Fix Moves the current inode to the tail of the dirty-inode list before attempting igrab(). This prevents repeated selection of an inode undergoing eviction and allows other dirty inodes to make progress.
+Fix Documents the purpose of the need_check parameter in the discard-timeout handling function.
+Fix Refines the released-compressed-file check so that fallocate() is rejected only when the inode is still compressed. This avoids incorrectly rejecting operations after compression has been disabled.
+Fix Updates the cross-filesystem fs-verity series. Its F2FS patch replaces the private FI_VERITY_IN_PROGRESS flag and helper with the common VFS I_VERITY_BUILDING state.
