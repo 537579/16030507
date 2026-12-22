@@ -1,4 +1,40 @@
-Fix Moves the current inode to the tail of the dirty-inode list before attempting igrab(). This prevents repeated selection of an inode undergoing eviction and allows other dirty inodes to make progress.
-Fix Documents the purpose of the need_check parameter in the discard-timeout handling function.
-Fix Refines the released-compressed-file check so that fallocate() is rejected only when the inode is still compressed. This avoids incorrectly rejecting operations after compression has been disabled.
-Fix Updates the cross-filesystem fs-verity series. Its F2FS patch replaces the private FI_VERITY_IN_PROGRESS flag and helper with the common VFS I_VERITY_BUILDING state.
+Worked for 23s
+
+### F2FS Patch Analysis — December 20–22, 2026
+
+Classification: Watchlist updates go under Version Updated; other first submissions go under New Submitted; accepted patches go under Accepted. Patch series are kept as one entry. All Patch Module values are F2FS-Core.
+
+The archive currently shows F2FS patch activity on December 21, but no new F2FS-Core submissions or acceptance records dated December 20 or 22 in the available listing. ([F2FS mailing-list archive](https://lore-kernel.gnuweeb.org/linux-f2fs-devel/topics_new.html?utm_source=chatgpt.com))
+
+### 1\. New Submitted Patches
+
+| S.No | Patch Module | F2FS Module                        | Company   | Patch Title Under Review                                   | Version                                  | State        | Date   | Submitter                              | Patch Link           | Impact on Performance | Type of Patch | Patch Description                                                                                                                                                                                       |
+| ---- | ------------ | ---------------------------------- | --------- | ---------------------------------------------------------- | ---------------------------------------- | ------------ | ------ | -------------------------------------- | -------------------- | --------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | F2FS-Core    | Inode Synchronization / Checkpoint | Google    | f2fs: fix livelock in syncing dirty inodes                 | AUTOSEL 7.3–6.1                          | Under Review | Dec 21 | Daeho Jeong (submitted by Sasha Levin) | Patch                | Yes                   | Fix           | Moves the current inode to the tail of the dirty-inode list before attempting igrab(). This prevents repeated selection of an inode undergoing eviction and allows other dirty inodes to make progress. |
+| 2    | F2FS-Core    | Discard / Timeout Handling         | —         | f2fs: document @need_check in f2fs_issue_discard_timeout() | v1                                       | Under Review | Dec 21 | —                                      | Mailing-list archive | No                    | Fix           | Documents the purpose of the need_check parameter in the discard-timeout handling function.                                                                                                             |
+| 3    | F2FS-Core    | Compression                        | ByteDance | f2fs: compress: fix FI_COMPRESS_RELEASED checks            | v2                                       | Under Review | Dec 21 | Jiahao Luo                             | Patch v2             | No                    | Fix           | Refines the released-compressed-file check so that fallocate() is rejected only when the inode is still compressed. This avoids incorrectly rejecting operations after compression has been disabled.   |
+| 4    | F2FS-Core    | fs-verity                          | —         | fs-verity support for XFS with post EOF merkle tree        | v23 series (27 patches; F2FS patch 7/27) | Under Review | Dec 21 | Andrey Albershteyn                     | Series               | No                    | Fix           | Updates the cross-filesystem fs-verity series. Its F2FS patch replaces the private FI_VERITY_IN_PROGRESS flag and helper with the common VFS I_VERITY_BUILDING state.                                   |
+
+### 2\. Version Updated Patches
+
+| S.No | Patch Module | F2FS Module | Company | Patch Title Under Review | Version | State | Date | Submitter | Patch Link | Impact on Performance | Type of Patch | Patch Description |
+| ---- | ------------ | ----------- | ------- | ------------------------ | ------- | ----- | ---- | --------- | ---------- | --------------------- | ------------- | ----------------- |
+
+No verified updates to the patches in your supplied watchlist were identified for December 20–22.
+
+### 3\. Accepted Patches
+
+| S.No | Patch Module | F2FS Module | Company | Patch Title – Accepted | Patch Version | Date |
+| ---- | ------------ | ----------- | ------- | ---------------------- | ------------- | ---- |
+
+No F2FS-Core patches with a verified acceptance date of December 20–22 were found.
+
+### Reporting summary
+
+| Category        | Count |
+| --------------- | ----- |
+| New Submitted   | 4     |
+| Version Updated | 0     |
+| Accepted        | 0     |
+
+Classification note: The `f2fs: add per-file out-place update control` thread received activity on December 21, but its original three-patch series was submitted on August 28. I have not counted it as a new December submission. The fallocate v2 patch is included under New Submitted because it is not one of the patches in your supplied watchlist; its earlier v1 submission was on December 12. ([Original series](https://lore-kernel.gnuweeb.org/linux-f2fs-devel/20260828072017.44569-1-jeuk20.kim@samsung.com/T/?utm_source=chatgpt.com), [fallocate v2 discussion](https://lore-kernel.gnuweeb.org/linux-f2fs-devel/20261221062230.3151139-1-nzzhao.sigma@gmail.com/T/?utm_source=chatgpt.com))
