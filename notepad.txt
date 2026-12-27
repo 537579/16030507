@@ -1,40 +1,35 @@
-Worked for 23s
+1. New Submitted Patches
+S.No	Patch Module	F2FS Module	Company	Patch Title Under Review	Version	State	Date	Submitter	Patch Link	Impact on Performance	Type of Patch	Patch Description
+1	F2FS-Core	Writeback / I/O Accounting	—	f2fs: initialize io_sleep_time when current->delays is NULL	v1	Under Review	Dec 27	—	Patch	No	Fix	Initializes io_sleep_time when the current task's delay information is unavailable, preventing invalid access during I/O accounting.
+2	F2FS-Core	Compression	—	f2fs: reset compression level with algorithm	v1	Under Review	Dec 27	—	Patch	No	Fix	Resets the compression level when the compression algorithm changes, avoiding an incompatible compression-level configuration.
+3	F2FS-Core	Recovery / Orphan Handling	—	f2fs: honor norecovery for orphan cleanup	v1	Under Review	Dec 27	—	Patch	No	Fix	Ensures orphan cleanup respects the norecovery mount option.
+4	F2FS-Core	Swapfile / Pinning	—	f2fs: protect active swapfiles from pin changes	v1	Under Review	Dec 27	—	Patch	No	Fix	Prevents pin-state changes on active swapfiles, protecting their block mapping requirements.
+5	F2FS-Core	Remount / Data Flush	—	f2fs: clear dirty file list after failed DATA_FLUSH remount	v1	Under Review	Dec 27	—	Patch	No	Fix	Clears the dirty-file tracking list when a DATA_FLUSH remount fails.
+6	F2FS-Core	Inode Attributes	—	f2fs: protect immutable inode attributes	v1	Under Review	Dec 27	—	Patch	No	Fix	Adds protection against operations that would improperly modify immutable inode attributes.
+7	F2FS-Core	Casefolding	—	f2fs: fix casefolding of long filenames	v1	Under Review	Dec 26	—	Patch	No	Fix	Fixes casefolding behaviour for filenames that exceed the normal F2FS name-length boundary.
+8	F2FS-Core	Direct I/O / Block Mapping	—	f2fs: keep out direct reads while blocks are removed; update blocks in place while direct I/O is using them	v1 series (2 patches)	Under Review	Dec 25	—	Series	Yes	Fix	Coordinates direct reads and block removal, and handles in-place block updates while direct I/O is accessing the blocks.
+9	F2FS-Core	MOVE_RANGE	—	f2fs: avoid overwriting data past the requested length in MOVE_RANGE; strip file privileges on MOVE_RANGE	v1 series (5 patches)	Under Review	Dec 25	—	Series	No	Fix	Fixes MOVE_RANGE data-boundary handling and ensures file privileges are handled correctly during the operation.
+10	F2FS-Core	Error Handling / Mount	—	f2fs: flush s_error_work on early mount failures	v2	Under Review	Dec 25	—	Patch v2	No	Fix	Flushes pending filesystem error work when mount fails early, preventing outstanding error handling from being left pending.
+11	F2FS-Core	Fsync / Atomic Commit	—	f2fs: fix lost flushes in atomic commit and strict fsync	v1 series (3 patches)	Under Review	Dec 24	—	Series	Yes	Fix	Flushes all devices before atomic commit and strict fsync, and preserves PREFLUSH/FUA flags when merging node writes to maintain durability.
+12	F2FS-Core	Direct I/O / Inode Size	—	f2fs: update inode size before syncing direct writes	v1	Under Review	Dec 24	—	Patch	No	Fix	Updates inode size before synchronizing direct writes to ensure the correct file size is persisted.
+13	F2FS-Core	Directory / Link Count	—	f2fs: validate parent link count before removing directories	v1	Under Review	Dec 24	—	Patch	No	Fix	Validates the parent directory link count before directory removal to prevent inconsistent metadata updates.
+14	F2FS-Core	Atomic Files / Swapfile	—	f2fs: reject atomic files when activating swapfiles	v1	Under Review	Dec 24	—	Patch	No	Fix	Prevents atomic files from being activated as swapfiles, avoiding incompatible file-state handling.
+15	F2FS-Core	EOF / Read Path	—	f2fs: don't wait for the EOF block if it is not on disk yet	v1	Under Review	Dec 24	—	Patch	Yes	Fix	Avoids waiting for an EOF block that has not yet been written to disk.
+16	F2FS-Core	Multi-device / Data Migration	—	f2fs: mark the device of blocks moved by move_data_block()	v1	Under Review	Dec 24	—	Patch	No	Fix	Updates device identification for blocks migrated by move_data_block(), ensuring correct device tracking.
+17	F2FS-Core	Metadata Cache / Shrinker	—	f2fs: cache: rotate busy entries in the shrinker	v1	Under Review	Dec 24	—	Patch	Yes	Fix	Rotates busy cache entries during shrinker scans so that reclaim can make progress instead of repeatedly encountering busy entries.
+18	F2FS-Core	Cache / Memory Reclaim	—	f2fs: cache: rotate busy entries in the shrinker	v1	Under Review	Dec 23	—	Patch	Yes	Fix	Same submission as row 17; listed only once in the reporting period.
+19	F2FS-Core	Superblock / Inode Validation / Quota	—	f2fs: fix sanity checks and metadata handling	v1 series (6 patches)	Under Review	Dec 23	—	Series	No	Fix	Adds sanity checks for block count and inode depth, fixes extent precaching, protects parent-inode repair against remount/freeze, preserves dirty node cache on footer-check failure, and denies quota-file writes during quota activation.
+20	F2FS-Core	I/O Statistics	—	f2fs: fix the maximum iostat period	v1	Under Review	Dec 23	—	Patch	No	Fix	Corrects the maximum supported I/O-statistics period.
+21	F2FS-Core	Background Garbage Collection	—	f2fs: fix overflow in the background GC limits	v1	Under Review	Dec 23	—	Patch	Yes	Fix	Fixes integer overflow in background-GC limit calculations, preventing incorrect GC thresholds.
+22	F2FS-Core	Direct I/O / Out-of-place Update	—	f2fs: add per-file out-place update control	v1 series (3 patches)	Under Review	Dec 23	—	Series	Yes	Feature	Adds per-file control of out-of-place updates through an ioctl and fixes in-place direct-I/O overwrites in LFS mode.
+23	F2FS-Core	Quota / Freeze Handling	—	quota: fix dquot lookup and acquisition against freezing	v4 series (12 patches; F2FS patches 4/12 and 5/12)	Under Review	Dec 23	—	Series	No	Fix	Adds read-only dquot lookup support for F2FS statfs and protects dquot acquisition against filesystem freezing.
+24	F2FS-Core	Atomic I/O	—	f2fs: atomic: reject O_DIRECT before buffered fallback	v1	Under Review	Dec 22	—	Patch	No	Fix	Rejects O_DIRECT operations on atomic files before attempting buffered fallback, preventing unsupported I/O behaviour.
+25	F2FS-Core	Recovery / Inode Cache	—	f2fs: fix sanity checks in inode recovery and NAT segment counts	v1 series (3 patches)	Under Review	Dec 22	—	Series	No	Fix	Validates inode numbers during inode-cache recovery and rejects superblocks with invalid or overflowing NAT segment counts.
+26	F2FS-Core	Symlink / Checkpoint	—	f2fs: don't checkpoint a new symlink without its inline target	v1	Under Review	Dec 22	—	Patch	No	Fix	Prevents checkpointing a newly created symlink before its inline target is available, avoiding a symlink with a missing target after power loss.
 
-### F2FS Patch Analysis — December 20–22, 2026
+########################################################
 
-Classification: Watchlist updates go under Version Updated; other first submissions go under New Submitted; accepted patches go under Accepted. Patch series are kept as one entry. All Patch Module values are F2FS-Core.
 
-The archive currently shows F2FS patch activity on December 21, but no new F2FS-Core submissions or acceptance records dated December 20 or 22 in the available listing. ([F2FS mailing-list archive](https://lore-kernel.gnuweeb.org/linux-f2fs-devel/topics_new.html?utm_source=chatgpt.com))
-
-### 1\. New Submitted Patches
-
-| S.No | Patch Module | F2FS Module                        | Company   | Patch Title Under Review                                   | Version                                  | State        | Date   | Submitter                              | Patch Link           | Impact on Performance | Type of Patch | Patch Description                                                                                                                                                                                       |
-| ---- | ------------ | ---------------------------------- | --------- | ---------------------------------------------------------- | ---------------------------------------- | ------------ | ------ | -------------------------------------- | -------------------- | --------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1    | F2FS-Core    | Inode Synchronization / Checkpoint | Google    | f2fs: fix livelock in syncing dirty inodes                 | AUTOSEL 7.3–6.1                          | Under Review | Dec 21 | Daeho Jeong (submitted by Sasha Levin) | Patch                | Yes                   | Fix           | Moves the current inode to the tail of the dirty-inode list before attempting igrab(). This prevents repeated selection of an inode undergoing eviction and allows other dirty inodes to make progress. |
-| 2    | F2FS-Core    | Discard / Timeout Handling         | —         | f2fs: document @need_check in f2fs_issue_discard_timeout() | v1                                       | Under Review | Dec 21 | —                                      | Mailing-list archive | No                    | Fix           | Documents the purpose of the need_check parameter in the discard-timeout handling function.                                                                                                             |
-| 3    | F2FS-Core    | Compression                        | ByteDance | f2fs: compress: fix FI_COMPRESS_RELEASED checks            | v2                                       | Under Review | Dec 21 | Jiahao Luo                             | Patch v2             | No                    | Fix           | Refines the released-compressed-file check so that fallocate() is rejected only when the inode is still compressed. This avoids incorrectly rejecting operations after compression has been disabled.   |
-| 4    | F2FS-Core    | fs-verity                          | —         | fs-verity support for XFS with post EOF merkle tree        | v23 series (27 patches; F2FS patch 7/27) | Under Review | Dec 21 | Andrey Albershteyn                     | Series               | No                    | Fix           | Updates the cross-filesystem fs-verity series. Its F2FS patch replaces the private FI_VERITY_IN_PROGRESS flag and helper with the common VFS I_VERITY_BUILDING state.                                   |
-
-### 2\. Version Updated Patches
-
-| S.No | Patch Module | F2FS Module | Company | Patch Title Under Review | Version | State | Date | Submitter | Patch Link | Impact on Performance | Type of Patch | Patch Description |
-| ---- | ------------ | ----------- | ------- | ------------------------ | ------- | ----- | ---- | --------- | ---------- | --------------------- | ------------- | ----------------- |
-
-No verified updates to the patches in your supplied watchlist were identified for December 20–22.
-
-### 3\. Accepted Patches
-
-| S.No | Patch Module | F2FS Module | Company | Patch Title – Accepted | Patch Version | Date |
-| ---- | ------------ | ----------- | ------- | ---------------------- | ------------- | ---- |
-
-No F2FS-Core patches with a verified acceptance date of December 20–22 were found.
-
-### Reporting summary
-
-| Category        | Count |
-| --------------- | ----- |
-| New Submitted   | 4     |
-| Version Updated | 0     |
-| Accepted        | 0     |
-
-Classification note: The `f2fs: add per-file out-place update control` thread received activity on December 21, but its original three-patch series was submitted on August 28. I have not counted it as a new December submission. The fallocate v2 patch is included under New Submitted because it is not one of the patches in your supplied watchlist; its earlier v1 submission was on December 12. ([Original series](https://lore-kernel.gnuweeb.org/linux-f2fs-devel/20260828072017.44569-1-jeuk20.kim@samsung.com/T/?utm_source=chatgpt.com), [fallocate v2 discussion](https://lore-kernel.gnuweeb.org/linux-f2fs-devel/20261221062230.3151139-1-nzzhao.sigma@gmail.com/T/?utm_source=chatgpt.com))
+2. Version Updated Patches
+S.No	Patch Module	F2FS Module	Company	Patch Title Under Review	Version	State	Date	Submitter	Patch Link	Impact on Performance	Type of Patch	Patch Description
+1	F2FS-Core	Compression / Fallocate	—	f2fs: compress: fix FI_COMPRESS_RELEASED checks	v2	Under Review	Dec 26	Nanzhe Zhao	Patch v2	No	Fix	Updates the earlier compressed-file fallocate patch. Refines FI_COMPRESS_RELEASED checks to avoid incorrectly rejecting fallocate operations when compression has been disabled.
